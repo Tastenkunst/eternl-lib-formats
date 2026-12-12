@@ -7,14 +7,13 @@ settings:
 importers:
 
   .:
-    dependencies:
-      '@eternl/big':
-        specifier: 0.67.0
-        version: 0.67.0
     devDependencies:
       '@changesets/cli':
         specifier: 3.0.3
         version: 3.0.3
+      '@eternl/big':
+        specifier: 0.67.0
+        version: 0.67.0
       '@types/node':
         specifier: 26.6.6
         version: 26.6.6

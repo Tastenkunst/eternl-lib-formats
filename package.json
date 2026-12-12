@@ -44,11 +44,12 @@
     "changeset": "changeset",
     "version-packages": "changeset version"
   },
-  "dependencies": {
-    "@eternl/big": "0.67.0"
+  "peerDependencies": {
+    "@eternl/big": "0.67.0 || 0.68.0"
   },
   "devDependencies": {
     "@changesets/cli": "3.0.3",
+    "@eternl/big": "0.67.0",
     "@types/node": "26.6.6",
     "tsdown": "0.23.1",
     "typescript": "7.0.2",

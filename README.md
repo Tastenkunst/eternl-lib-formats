@@ -3,6 +3,9 @@
 Format numbers, currencies, percentages, dates, remaining time and CSV rows.
 Display functions use locale settings. CSV helpers produce machine-readable
 values. Quantity conversions use [@eternl/big](https://github.com/Tastenkunst/eternl-lib-big).
+Install `@eternl/big` 0.67.0 or 0.68.0 alongside this package. The formatter
+checks the constructor of each `Big` value, so the application and formatter
+must share one copy of the library.
 
 ```ts
 import { bigAdaFromLovelace, formatCsvNumber } from '@eternl/formats'

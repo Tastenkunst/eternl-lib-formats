@@ -27,16 +27,23 @@ try {
   }
 
   assert.equal(manifest.publishConfig.access, 'public')
+  assert.ok(manifest.peerDependencies?.['@eternl/big'])
+  assert.equal(manifest.dependencies?.['@eternl/big'], undefined)
 
   await symlink(path.resolve('node_modules/@eternl/big'), path.join(directory, 'node_modules/@eternl/big'), 'dir')
   const fixture               = `
-    import { bigAdaFromLovelace, formatCsvNumber } from '@eternl/formats'
+    import { Big } from '@eternl/big'
+    import { bigAdaFromLovelace, formatCsvNumber, formatDisplayNumber } from '@eternl/formats'
     const csv: string = formatCsvNumber(bigAdaFromLovelace('1234567'), { maxDecimals: 6 })
+    const display: string = formatDisplayNumber(Big('-2251799813.68524925'), { locale: 'en-US', maxDecimals: 2 })
   `
   await writeFile(path.join(directory, 'consumer.mts'), fixture)
-  const assertion             = `if (api.formatCsvNumber(api.bigAdaFromLovelace('1234567'), { maxDecimals: 6 }) !== '1.234567') throw Error('Unexpected quantity')`
-  execFileSync(process.execPath, ['--input-type=module', '-e', `import * as api from '@eternl/formats'; ${assertion}`], { cwd: directory })
-  execFileSync(process.execPath, ['-e', `const api = require('@eternl/formats'); ${assertion}`], { cwd: directory })
+  const assertion             = `
+    if (api.formatCsvNumber(api.bigAdaFromLovelace('1234567'), { maxDecimals: 6 }) !== '1.234567') throw Error('Unexpected quantity')
+    if (api.formatDisplayNumber(Big('-2251799813.68524925'), { locale: 'en-US', maxDecimals: 2 }) !== '-2,251,799,813.69') throw Error('Unexpected peer quantity')
+  `
+  execFileSync(process.execPath, ['--input-type=module', '-e', `import { Big } from '@eternl/big'; import * as api from '@eternl/formats'; ${assertion}`], { cwd: directory })
+  execFileSync(process.execPath, ['-e', `const { Big } = require('@eternl/big'); const api = require('@eternl/formats'); ${assertion}`], { cwd: directory })
 
   execFileSync('tsc', ['--ignoreConfig', '--noEmit', '--strict', '--module', 'NodeNext', '--target', 'ES2022', 'consumer.mts'],
     { cwd: directory, stdio: 'inherit' })
