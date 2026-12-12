@@ -5,6 +5,7 @@
 ### Minor Changes
 
 - e1eb3d4: Align this package with the 0.68.0 release of the Eternl libraries.
+- Share the application's @eternl/big instance through a peer dependency. Accept 0.67.0 and 0.68.0 so values created by the caller retain their exact precision when formatted.
 
 ### Patch Changes
 
