@@ -1,5 +1,16 @@
 # @eternl/formats
 
+## 0.68.0
+
+### Minor Changes
+
+- e1eb3d4: Align this package with the 0.68.0 release of the Eternl libraries.
+
+### Patch Changes
+
+- Publish the library from its own repository under Apache-2.0. Include standalone build and test tooling, repository metadata and notices. Preserve the existing package imports and formatting behavior.
+- Keep the standalone dependency on the published @eternl/big 0.67.0. Validate formatting with both 0.67.0 and 0.68.0.
+
 ## 0.67.0
 
 - Update @eternl/big to 0.67.0.
