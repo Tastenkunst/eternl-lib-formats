@@ -1,0 +1,60 @@
+{
+  "name": "@eternl/formats",
+  "version": "0.67.0",
+  "description": "Locale-aware display and CSV formatting helpers for numeric data.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tastenkunst/eternl-lib-formats.git"
+  },
+  "homepage": "https://github.com/Tastenkunst/eternl-lib-formats#readme",
+  "bugs": "https://github.com/Tastenkunst/eternl-lib-formats/issues",
+  "packageManager": "pnpm@10.29.3",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "keywords": [
+    "number-formatting",
+    "csv",
+    "intl",
+    "browser"
+  ],
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "llms.txt"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:package": "node scripts/test-package.mjs",
+    "llms:generate": "node scripts/generate-llms.mjs",
+    "llms:check": "node scripts/generate-llms.mjs --check",
+    "changeset": "changeset",
+    "version-packages": "changeset version"
+  },
+  "dependencies": {
+    "@eternl/big": "0.67.0"
+  },
+  "devDependencies": {
+    "@changesets/cli": "3.0.3",
+    "@types/node": "26.6.6",
+    "tsdown": "0.23.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

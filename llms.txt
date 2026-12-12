@@ -1,0 +1,18 @@
+# @eternl/formats
+
+> Locale-aware display and CSV formatting helpers for numeric data. Visibility: public. License: Apache-2.0.
+
+## Docs
+
+- [`README.md`](./README.md)
+- [`CHANGELOG.md`](./CHANGELOG.md)
+- [`package.json`](./package.json)
+
+## Entry Points
+
+- [`@eternl/formats`](./dist/index.d.mts)
+
+## Optional
+
+- [`LICENSE`](./LICENSE)
+- [`dist/`](./dist/)
