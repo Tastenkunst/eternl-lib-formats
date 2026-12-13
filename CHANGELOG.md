@@ -1,8 +1,17 @@
 # @eternl/formats
 
-## Unreleased
+## 0.70.0
+
+### Minor Changes
+
+- 08e12a4: Align this package with the 0.70.0 release of the Eternl libraries.
+- Support the shared `@eternl/big` 0.70.0 constructor alongside 0.67.0, 0.68.0 and 0.69.0.
+
+### Patch Changes
 
 - Update development tools to `@changesets/cli` 3.1.0, `@types/node` 26.6.11, `tsdown` 0.23.8 and `vitest` 5.1.2.
+- Updated dependencies [08e12a4]
+  - @eternl/big@0.70.0
 
 ## 0.69.0
 
