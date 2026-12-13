@@ -1,5 +1,9 @@
 # @eternl/formats
 
+## Unreleased
+
+- Update development tools to `@changesets/cli` 3.1.0, `@types/node` 26.6.11, `tsdown` 0.23.8 and `vitest` 5.1.2.
+
 ## 0.69.0
 
 ### Minor Changes
