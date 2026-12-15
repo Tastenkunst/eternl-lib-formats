@@ -1,6 +1,6 @@
 import assert                 from 'node:assert/strict'
 import { execFileSync }        from 'node:child_process'
-import { mkdtemp, mkdir, readFile, readdir, rename, rm, symlink, writeFile } from 'node:fs/promises'
+import { access, mkdtemp, mkdir, readFile, readdir, rename, rm, symlink, writeFile } from 'node:fs/promises'
 import os                     from 'node:os'
 import path                   from 'node:path'
 
@@ -18,6 +18,14 @@ try {
   const packageDir            = path.join(directory, 'node_modules/@eternl/formats')
   await rename(path.join(directory, 'package'), packageDir)
   const manifest              = JSON.parse(await readFile(path.join(packageDir, 'package.json'), 'utf8'))
+  const index                 = await readFile(path.join(packageDir, 'llms.txt'), 'utf8')
+
+  for (const [, link] of index.matchAll(/\]\((\.\/[^)#]+)(?:#[^)]*)?\)/g)) {
+
+    await access(path.join(packageDir, link))
+  }
+
+  assert.deepEqual(await readFile(path.join(packageDir, 'CHANGELOG.md')), await readFile('CHANGELOG.md'))
   assert.equal(manifest.license, 'Apache-2.0')
   assert.equal(manifest.name, '@eternl/formats')
 

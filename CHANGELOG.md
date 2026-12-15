@@ -1,16 +1,20 @@
 # @eternl/formats
 
+## Unreleased
+
+- Include the changelog in the npm archive so the package index works offline.
+
 ## 0.70.0
 
 ### Minor Changes
 
-- 08e12a4: Align this package with the 0.70.0 release of the Eternl libraries.
+- Align this package with the 0.70.0 release of the Eternl libraries.
 - Support the shared `@eternl/big` 0.70.0 constructor alongside 0.67.0, 0.68.0 and 0.69.0.
 
 ### Patch Changes
 
 - Update development tools to `@changesets/cli` 3.1.0, `@types/node` 26.6.11, `tsdown` 0.23.8 and `vitest` 5.1.2.
-- Updated dependencies [08e12a4]
+- Updated dependencies
   - @eternl/big@0.70.0
 
 ## 0.69.0
@@ -21,14 +25,14 @@
 
 ### Patch Changes
 
-- Updated dependencies [d8b58d0]
+- Updated dependencies
   - @eternl/big@0.69.0
 
 ## 0.68.0
 
 ### Minor Changes
 
-- e1eb3d4: Align this package with the 0.68.0 release of the Eternl libraries.
+- Align this package with the 0.68.0 release of the Eternl libraries.
 - Share the application's @eternl/big instance through a peer dependency. Accept 0.67.0 and 0.68.0 so values created by the caller retain their exact precision when formatted.
 
 ### Patch Changes
