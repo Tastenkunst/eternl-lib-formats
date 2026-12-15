@@ -1,9 +1,17 @@
 # @eternl/formats
 
-## Unreleased
+## 0.71.0
 
+### Minor Changes
+
+- Support the shared @eternl/big 0.71.0 constructor alongside 0.67.0, 0.68.0, 0.69.0 and 0.70.0.
 - Default CSV column accessors to CsvRow. Specify the row type when a column requires named fields.
+
+### Patch Changes
+
 - Include the changelog in the npm archive so the package index works offline.
+- Updated dependencies
+  - @eternl/big@0.71.0
 
 ## 0.70.0
 
