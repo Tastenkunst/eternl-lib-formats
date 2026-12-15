@@ -1,5 +1,16 @@
 # @eternl/formats
 
+## 0.73.0
+
+### Minor Changes
+
+- Support @eternl/big 0.73.0 alongside previously supported peer versions.
+
+### Patch Changes
+
+- Updated dependencies
+  - @eternl/big@0.73.0
+
 ## 0.72.0
 
 ### Minor Changes
