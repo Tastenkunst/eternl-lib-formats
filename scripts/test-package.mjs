@@ -41,7 +41,16 @@ try {
   await symlink(path.resolve('node_modules/@eternl/big'), path.join(directory, 'node_modules/@eternl/big'), 'dir')
   const fixture               = `
     import { Big } from '@eternl/big'
-    import { bigAdaFromLovelace, formatCsvNumber, formatDisplayNumber } from '@eternl/formats'
+    import { type CsvColumnSpec, bigAdaFromLovelace, buildCsv, formatCsvNumber, formatDisplayNumber } from '@eternl/formats'
+    const column: CsvColumnSpec = {
+      header: 'amount',
+      accessor: row => {
+        // @ts-expect-error An unspecified row cannot be treated as a known record.
+        const amount: number = row.amount
+        return Array.isArray(row) ? row[0] : row.amount
+      }
+    }
+    const table: string = buildCsv([{ amount: 12 }], [{ header: 'amount', accessor: row => row.amount.toFixed(2) }])
     const csv: string = formatCsvNumber(bigAdaFromLovelace('1234567'), { maxDecimals: 6 })
     const display: string = formatDisplayNumber(Big('-2251799813.68524925'), { locale: 'en-US', maxDecimals: 2 })
   `

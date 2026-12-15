@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Default CSV column accessors to CsvRow. Specify the row type when a column requires named fields.
 - Include the changelog in the npm archive so the package index works offline.
 
 ## 0.70.0

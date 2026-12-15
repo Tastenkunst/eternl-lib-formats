@@ -74,7 +74,7 @@ export interface IsoDateOptions {
 
 export type CsvRow            = Record<string, unknown> | unknown[]
 
-export interface CsvColumnSpec<T = any> {
+export interface CsvColumnSpec<T = CsvRow> {
 
   header:                     string
   accessor:                   (row: T) => unknown
