@@ -1,5 +1,16 @@
 # @eternl/formats
 
+## 0.79.0
+
+### Minor Changes
+
+- Align this package with the 0.79.0 release of the Eternl libraries.
+
+### Patch Changes
+
+- Updated dependencies
+  - @eternl/big@0.79.0
+
 ## 0.78.0
 
 ### Minor Changes
